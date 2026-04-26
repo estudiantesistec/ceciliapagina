@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Doctora Cecilia de León</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #f5f7fa;
+    scroll-behavior: smooth;
+}
+
+/* NAVBAR */
+nav {
+    position: fixed;
+    width: 100%;
+    background: #0a3d62;
+    padding: 15px;
+    display: flex;
+    justify-content: space-around;
+    z-index: 1000;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #82ccdd;
+}
+
+/* HEADER */
+header {
+    text-align: center;
+    padding: 120px 20px 40px;
+}
+
+header img {
+    width: 180px;
+    border-radius: 50%;
+    border: 5px solid #0a3d62;
+}
+
+/* GRID */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    padding: 40px;
+}
+
+/* TARJETAS */
+.card {
+    perspective: 1000px;
+}
+
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 200px;
+    transform-style: preserve-3d;
+    transition: transform 0.6s;
+}
+
+.card:hover .card-inner {
+    transform: rotateY(180deg);
+}
+
+.card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: white;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backface-visibility: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.card-back {
+    transform: rotateY(180deg);
+    background: #0a3d62;
+    color: white;
+}
+
+/* SECCIONES */
+section {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+h2 {
+    color: #0a3d62;
+}
+
+/* ANIMACIÓN SCROLL */
+.hidden {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: 0.6s;
+}
+
+.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* FORMULARIO */
+form {
+    max-width: 500px;
+    margin: auto;
+    display: grid;
+    gap: 10px;
+}
+
+input, textarea {
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+button {
+    background: #0a3d62;
+    color: white;
+    padding: 10px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #3c6382;
+}
+
+/* WHATSAPP */
+.whatsapp {
+    margin-top: 15px;
+    display: inline-block;
+    background: #25D366;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 30px;
+    text-decoration: none;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+    header {
+        padding-top: 140px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<a href="#inicio">🏠 Inicio</a>
+<a href="#sobre">👩‍⚕️ Sobre mí</a>
+<a href="#especialidades">🧠 Especialidades</a>
+<a href="#proyectos">📊 Proyectos</a>
+<a href="#contacto">📞 Contacto</a>
+</nav>
+
+<header id="inicio">
+<h1>👩‍⚕️ Cecilia de León Gómez</h1>
+<h3>Doctora Profesional</h3>
+<img src="mi foto.webp">
+</header>
+
+<section id="sobre" class="hidden">
+<h2>¿Quién es Cecilia? 🤔</h2>
+<p>
+La Dra. Cecilia de León es una profesional comprometida con la salud y el bienestar de sus pacientes. 
+Cuenta con amplia experiencia en atención médica, prevención y diagnóstico clínico, brindando un servicio humano y de calidad.
+</p>
+</section>
+
+<section id="especialidades">
+<h2>Especialidades 🧠</h2>
+<div class="grid">
+
+<div class="card">
+<div class="card-inner">
+<div class="card-front">💊 Medicina General</div>
+<div class="card-back">Atención integral para todas las edades.</div>
+</div>
+</div>
+
+<div class="card">
+<div class="card-inner">
+<div class="card-front">🩺 Diagnóstico</div>
+<div class="card-back">Evaluaciones precisas y confiables.</div>
+</div>
+</div>
+
+<div class="card">
+<div class="card-inner">
+<div class="card-front">❤️ Prevención</div>
+<div class="card-back">Promoción de hábitos saludables.</div>
+</div>
+</div>
+
+</div>
+</section>
+
+<section id="proyectos" class="hidden">
+<h2>Proyectos 📊</h2>
+<p>Participación en campañas de salud comunitaria, jornadas médicas gratuitas y programas de prevención.</p>
+</section>
+
+<section class="hidden">
+<h2>Misión 🎯</h2>
+<p>Brindar atención médica de calidad con ética, compromiso y profesionalismo.</p>
+
+<h2>Visión 🔮</h2>
+<p>Ser referente en atención médica integral en la comunidad.</p>
+</section>
+
+<section id="contacto" class="hidden">
+<h2>Contacto 📞</h2>
+
+<form>
+<input type="text" placeholder="Nombre" required>
+<input type="email" placeholder="Correo" required>
+<textarea placeholder="Mensaje"></textarea>
+<button type="submit">Enviar ✉️</button>
+</form>
+
+<p>O escríbeme directamente:</p>
+
+<a class="whatsapp" href="https://wa.me/50245380551" target="_blank">
+💬 WhatsApp
+</a>
+
+</section>
+
+<script>
+// ANIMACIÓN SCROLL
+const elements = document.querySelectorAll('.hidden');
+
+window.addEventListener('scroll', () => {
+    elements.forEach(el => {
+        const top = el.getBoundingClientRect().top;
+        if(top < window.innerHeight - 50){
+            el.classList.add('show');
+        }
+    });
+});
+</script>
+
+</body>
+</html>
